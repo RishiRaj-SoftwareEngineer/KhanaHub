@@ -13,7 +13,7 @@ Here is a preview of the main KhanaHub ordering journey.
 ### 1. Home Page
 Discover Nepali food, explore popular categories, and browse featured dishes.
 
-![KhanaHub Home Page](screenshot/home-page.png)
+(screenshot/home-page.png)
 
 ### 2. Your Cart
 Review selected dishes, update quantities, remove items, and view the order summary.
