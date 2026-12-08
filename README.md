@@ -135,7 +135,7 @@ Offline behavior is limited to the app shell and cached assets. A locally saved 
 
 ```text
 KhanaHub/
-├── docs/                    # Project, architecture, deployment, and QA docs
+
 ├── screenshot/              # README application screenshots
 │   ├── home-page.png
 │   ├── your-cart.png
