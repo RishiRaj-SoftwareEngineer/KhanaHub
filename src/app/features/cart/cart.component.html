@@ -1,0 +1,54 @@
+<div class="layout-width page">
+  <a routerLink="/menu" class="back-link"><i class="pi pi-arrow-left" aria-hidden="true"></i> Continue shopping</a>
+  <div class="page-heading">
+    <h1>Your cart</h1>
+  </div>
+
+  <ng-container *ngIf="cart.cart$ | async as items">
+    <div *ngIf="items.length; else emptyCart" class="order-layout">
+      <ul class="cart-items">
+        <li *ngFor="let item of items; trackBy: trackItem" class="cart-item">
+          <kh-food-image class="cart-photo" [src]="item.image" [alt]="item.foodName"></kh-food-image>
+          <div class="cart-item-copy">
+            <h2><a [routerLink]="['/food', item.foodId]">{{ item.foodName }}</a></h2>
+            <p>{{ item.unitPrice | nprPrice }} each</p>
+          </div>
+          <button type="button" class="remove-button"
+            [attr.aria-label]="'Remove ' + item.foodName"
+            (click)="cart.removeItem(item.foodId)">
+            <i class="pi pi-trash" aria-hidden="true"></i>
+          </button>
+          <div class="cart-item-actions">
+            <div class="quantity-control" role="group" [attr.aria-label]="item.foodName + ' quantity'">
+              <button type="button" (click)="changeQuantity(item, item.quantity - 1)"
+                [attr.aria-label]="'Decrease ' + item.foodName + ' quantity'">−</button>
+              <span aria-live="polite">{{ item.quantity }}</span>
+              <button type="button" (click)="changeQuantity(item, item.quantity + 1)"
+                [attr.aria-label]="'Increase ' + item.foodName + ' quantity'">+</button>
+            </div>
+            <strong class="line-price">{{ item.lineTotal | nprPrice }}</strong>
+          </div>
+        </li>
+      </ul>
+
+      <aside class="summary-card" aria-labelledby="cart-summary">
+        <h2 id="cart-summary">Order summary</h2>
+        <kh-order-totals [totals]="cart.getTotals('delivery')" [estimate]="true"></kh-order-totals>
+        <p class="helper-text">Pickup has no delivery fee. Choose at checkout.</p>
+        <a routerLink="/checkout" class="primary-button">
+          Proceed to checkout <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="text-button" (click)="cart.clearCart()">Clear cart</button>
+      </aside>
+    </div>
+
+    <ng-template #emptyCart>
+      <section class="empty-state">
+        <i class="pi pi-shopping-bag empty-icon" aria-hidden="true"></i>
+        <h2>Your cart is empty</h2>
+        <p>Find a dish you like and add it to your cart.</p>
+        <a routerLink="/menu" class="primary-button">Browse the menu</a>
+      </section>
+    </ng-template>
+  </ng-container>
+</div>

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "1",
+    "categoryId": "1",
+    "name": "Buff Momo",
+    "slug": "buff-momo",
+    "description": "Steamed buffalo dumplings with tomato achar.",
+    "image": "assets/images/food/buff-momo.webp",
+    "imageAlt": "Steamed buff momo topped with orange achar",
+    "price": 25000,
+    "discountedPrice": 20000,
+    "isVegetarian": false,
+    "isAvailable": true,
+    "isFeatured": true,
+    "preparationTime": "15–20 min",
+    "tags": [
+      "momo",
+      "buff",
+      "steamed"
+    ]
+  },
+  {
+    "id": "2",
+    "categoryId": "1",
+    "name": "Veg Momo",
+    "slug": "veg-momo",
+    "description": "Steamed vegetable dumplings with jhol achar.",
+    "image": "assets/images/food/veg-momo.webp",
+    "imageAlt": "Pleated vegetable momo in orange jhol achar",
+    "price": 20000,
+    "discountedPrice": 17000,
+    "isVegetarian": true,
+    "isAvailable": true,
+    "isFeatured": false,
+    "preparationTime": "15–20 min",
+    "tags": [
+      "momo",
+      "vegetable",
+      "veg",
+      "steamed"
+    ]
+  },
+  {
+    "id": "3",
+    "categoryId": "2",
+    "name": "Chicken Thukpa",
+    "slug": "chicken-thukpa",
+    "description": "Noodles, chicken and greens in a warming broth.",
+    "image": "assets/images/food/chicken-thukpa.webp",
+    "imageAlt": "Chicken thukpa with noodles and greens in broth",
+    "price": 35000,
+    "discountedPrice": 32000,
+    "isVegetarian": false,
+    "isAvailable": true,
+    "isFeatured": true,
+    "preparationTime": "20–25 min",
+    "tags": [
+      "thukpa",
+      "chicken",
+      "noodle",
+      "soup"
+    ]
+  },
+  {
+    "id": "4",
+    "categoryId": "2",
+    "name": "Veg Thukpa",
+    "slug": "veg-thukpa",
+    "description": "A bowl of noodles with vegetables and broth.",
+    "image": "assets/images/food/veg-thukpa.webp",
+    "imageAlt": "Vegetable thukpa with noodles in a bowl",
+    "price": 30000,
+    "discountedPrice": 28000,
+    "isVegetarian": true,
+    "isAvailable": true,
+    "isFeatured": false,
+    "preparationTime": "20–25 min",
+    "tags": [
+      "thukpa",
+      "vegetable",
+      "veg",
+      "noodle",
+      "soup"
+    ]
+  },
+  {
+    "id": "5",
+    "categoryId": "3",
+    "name": "Dal Bhat Set",
+    "slug": "dal-bhat",
+    "description": "Rice and lentils with vegetable curry and greens.",
+    "image": "assets/images/food/dal-bhat.webp",
+    "imageAlt": "Nepali dal bhat plate with rice, lentils and vegetable sides",
+    "price": 38000,
+    "discountedPrice": 0,
+    "isVegetarian": true,
+    "isAvailable": true,
+    "isFeatured": true,
+    "preparationTime": "20–25 min",
+    "tags": [
+      "dal bhat",
+      "rice",
+      "lentils",
+      "veg",
+      "meal set"
+    ]
+  },
+  {
+    "id": "6",
+    "categoryId": "1",
+    "name": "Jhol Momo",
+    "slug": "jhol-momo",
+    "description": "Nepali dumplings in a spiced sesame and tomato broth.",
+    "image": "assets/images/food/jhol-momo.webp",
+    "imageAlt": "Momo dumplings served in spiced jhol broth",
+    "price": 29000,
+    "discountedPrice": 0,
+    "isVegetarian": false,
+    "isAvailable": false,
+    "isFeatured": false,
+    "preparationTime": "20–25 min",
+    "tags": [
+      "momo",
+      "jhol",
+      "sesame",
+      "broth"
+    ]
+  }
+]

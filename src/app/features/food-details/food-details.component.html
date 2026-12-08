@@ -1,0 +1,42 @@
+<div class="layout-width page">
+  <a routerLink="/menu" class="back-link"><i class="pi pi-arrow-left" aria-hidden="true"></i> Back to menu</a>
+
+  <section *ngIf="food as dish; else missingFood" class="dish-details" aria-labelledby="dish-title">
+    <kh-food-image class="details-photo" [src]="dish.image" [alt]="dish.imageAlt || dish.name" [priority]="true"></kh-food-image>
+    <div class="details-content">
+      <p class="eyebrow">{{ categoryName }}</p>
+      <h1 id="dish-title">{{ dish.name }}</h1>
+      <p class="dish-description">{{ dish.description }}</p>
+      <div class="detail-labels">
+        <span [class.diet-label]="dish.isVegetarian">{{ dish.isVegetarian ? 'Vegetarian' : 'Non-vegetarian' }}</span>
+        <span [class.unavailable-label]="!dish.isAvailable">{{ dish.isAvailable ? 'Available' : 'Sold out' }}</span>
+      </div>
+      <p *ngIf="dish.preparationTime" class="prep-time">
+        <i class="pi pi-clock" aria-hidden="true"></i> {{ dish.preparationTime }} preparation
+      </p>
+      <p class="price detail-price">
+        <strong>{{ unitPrice | nprPrice }}</strong>
+        <del *ngIf="unitPrice < dish.price">{{ dish.price | nprPrice }}</del>
+      </p>
+      <div class="detail-actions">
+        <div class="quantity-control" role="group" aria-label="Quantity">
+          <button type="button" (click)="decreaseQuantity()" aria-label="Decrease quantity" [disabled]="quantity === 1 || !dish.isAvailable">−</button>
+          <span aria-live="polite">{{ quantity }}</span>
+          <button type="button" (click)="quantity = quantity + 1" aria-label="Increase quantity" [disabled]="!dish.isAvailable">+</button>
+        </div>
+        <button type="button" class="primary-button" [disabled]="!dish.isAvailable" (click)="addToCart()">
+          <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+          {{ dish.isAvailable ? 'Add to cart' : 'Sold out' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <ng-template #missingFood>
+    <section class="empty-state">
+      <i class="pi pi-search empty-icon" aria-hidden="true"></i>
+      <h1>Dish not found</h1>
+      <p>Browse the menu to see the dishes available in this demo.</p>
+    </section>
+  </ng-template>
+</div>

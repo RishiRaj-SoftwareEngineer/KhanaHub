@@ -1,0 +1,49 @@
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Skip to main content</a>
+
+<header class="app-header">
+  <div class="layout-width header-inner">
+    <a routerLink="/" class="brand" aria-label="KhanaHub home">
+      <img src="assets/icons/icon-192x192.png" alt="" width="36" height="36">
+      <span>Khana<span class="brand-accent">Hub</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+        <i class="pi pi-home" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+      <a routerLink="/menu" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <i class="pi pi-book" aria-hidden="true"></i>
+        <span>Menu</span>
+      </a>
+      <a routerLink="/cart" routerLinkActive="active" ariaCurrentWhenActive="page" class="cart-nav">
+        <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+        <span>Cart</span>
+        <span *ngIf="cart.itemCount$ | async as count" class="cart-count">
+          {{ count }}<span class="visually-hidden"> {{ count === 1 ? 'item' : 'items' }}</span>
+        </span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div *ngIf="!isOnline" class="offline-banner" role="status">
+  <i class="pi pi-wifi" aria-hidden="true"></i>
+  You’re offline. Browse cached dishes and save demo orders on this device.
+</div>
+
+<main #mainContent id="main-content" tabindex="-1">
+  <router-outlet (activate)="focusPage()"></router-outlet>
+</main>
+
+<footer class="app-footer">
+  <div class="layout-width footer-inner">
+    <div>
+      <a routerLink="/" class="brand footer-brand">Khana<span class="brand-accent">Hub</span></a>
+      <p>A Nepali kitchen demo for delivery and pickup.</p>
+    </div>
+    <div class="footer-links">
+      <a href="assets/IMAGE-ATTRIBUTIONS.md" class="action-link">Photo credits</a>
+      <a routerLink="/menu" class="action-link">Explore the menu <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>

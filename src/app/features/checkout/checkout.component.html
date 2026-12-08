@@ -1,0 +1,122 @@
+<div class="layout-width page">
+  <a routerLink="/cart" class="back-link"><i class="pi pi-arrow-left" aria-hidden="true"></i> Back to cart</a>
+  <div class="page-heading">
+    <h1>Checkout</h1>
+    <p>Choose how to receive your order and review your details.</p>
+  </div>
+
+  <ng-container *ngIf="cart.cart$ | async as items">
+    <form *ngIf="items.length; else emptyCart" #checkoutForm class="order-layout checkout-form"
+      [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+      <div class="form-fields">
+        <fieldset class="form-panel">
+          <legend>Delivery or pickup</legend>
+          <div class="fulfillment-options">
+            <label class="fulfillment-choice" [class.selected]="isDelivery">
+              <input type="radio" formControlName="fulfillmentType" value="delivery">
+              <i class="pi pi-send" aria-hidden="true"></i>
+              <strong>Delivery</strong>
+            </label>
+            <label class="fulfillment-choice" [class.selected]="!isDelivery">
+              <input type="radio" formControlName="fulfillmentType" value="pickup">
+              <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+              <strong>Pickup</strong>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-panel">
+          <legend>Contact details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input pInputText id="full-name" formControlName="fullName" autocomplete="name" required maxlength="120"
+                [attr.aria-invalid]="form.controls.fullName.touched && form.controls.fullName.invalid"
+                [attr.aria-describedby]="form.controls.fullName.touched && form.controls.fullName.invalid ? 'name-error' : null">
+              <small *ngIf="form.controls.fullName.touched && form.controls.fullName.invalid" id="name-error">Enter your full name.</small>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input pInputText id="phone" formControlName="phone" type="tel" autocomplete="tel" required
+                [attr.aria-invalid]="form.controls.phone.touched && form.controls.phone.invalid"
+                [attr.aria-describedby]="form.controls.phone.touched && form.controls.phone.invalid ? 'phone-error' : null">
+              <small *ngIf="form.controls.phone.touched && form.controls.phone.invalid" id="phone-error">Enter a phone number with 7 to 15 digits.</small>
+            </div>
+            <div class="field span-columns">
+              <label for="email">Email <span>(optional)</span></label>
+              <input pInputText id="email" formControlName="email" type="email" autocomplete="email" maxlength="254"
+                [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+                [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null">
+              <small *ngIf="form.controls.email.touched && form.controls.email.invalid" id="email-error">Enter a valid email address.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset *ngIf="isDelivery" class="form-panel" formGroupName="address">
+          <legend>Delivery address</legend>
+          <div class="form-grid">
+            <div *ngFor="let field of addressFields" class="field" [class.span-columns]="field.key === 'street'">
+              <label [for]="field.key">{{ field.label }}</label>
+              <input pInputText [id]="field.key" [formControlName]="field.key" [attr.autocomplete]="field.autocomplete"
+                required maxlength="120"
+                [attr.aria-invalid]="form.controls.address.controls[field.key].touched && form.controls.address.controls[field.key].invalid"
+                [attr.aria-describedby]="form.controls.address.controls[field.key].touched && form.controls.address.controls[field.key].invalid ? field.key + '-error' : null">
+              <small *ngIf="form.controls.address.controls[field.key].touched && form.controls.address.controls[field.key].invalid"
+                [id]="field.key + '-error'">Enter your {{ field.label.toLowerCase() }}.</small>
+            </div>
+            <div class="field span-columns">
+              <label for="landmark">Landmark <span>(optional)</span></label>
+              <input pInputText id="landmark" formControlName="landmark" maxlength="120">
+            </div>
+            <div class="field span-columns">
+              <label for="delivery-instructions">Delivery instructions <span>(optional)</span></label>
+              <textarea id="delivery-instructions" formControlName="deliveryInstructions" rows="2" maxlength="300"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <section class="payment-panel" aria-labelledby="payment-title">
+          <i class="pi pi-wallet" aria-hidden="true"></i>
+          <div>
+            <h2 id="payment-title">Payment method</h2>
+            <p>{{ isDelivery ? 'Cash on delivery' : 'Pay at pickup' }} <span class="helper-text">(simulated)</span></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary-card checkout-summary" aria-labelledby="checkout-summary">
+        <h2 id="checkout-summary">Order summary</h2>
+        <ul class="order-lines">
+          <li *ngFor="let item of items">
+            <div>{{ item.foodName }} <span>{{ item.quantity }} × {{ item.unitPrice | nprPrice }}</span></div>
+            <strong>{{ item.lineTotal | nprPrice }}</strong>
+          </li>
+        </ul>
+        <kh-order-totals [totals]="cart.getTotals(form.controls.fulfillmentType.value)"></kh-order-totals>
+        <p class="demo-note" id="checkout-demo-note">
+          <i class="pi pi-info-circle" aria-hidden="true"></i>
+          Demo orders are saved to this browser, even offline. No order is sent and no payment is collected.
+        </p>
+        <button type="submit" class="primary-button" [disabled]="submitting" aria-describedby="checkout-demo-note">
+          {{ submitting ? 'Saving order…' : 'Place demo order' }} <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </button>
+        <p *ngIf="submitError" class="form-error" role="alert">{{ submitError }}</p>
+      </aside>
+    </form>
+  </ng-container>
+
+  <ng-template #emptyCart>
+    <div *ngIf="savedOrder as order; else noItems" class="empty-state">
+      <h2>Demo order saved</h2>
+      <a class="primary-button" [routerLink]="['/order-confirmation', order.id]">View confirmation</a>
+    </div>
+  </ng-template>
+  <ng-template #noItems>
+    <section class="empty-state">
+      <i class="pi pi-shopping-bag empty-icon" aria-hidden="true"></i>
+      <h2>Your cart is empty</h2>
+      <p>Add a dish before starting checkout.</p>
+      <a routerLink="/menu" class="primary-button">Browse the menu</a>
+    </section>
+  </ng-template>
+</div>

@@ -1,0 +1,34 @@
+# See https://github.com/github/gitignore/blob/main/Node.gitignore
+node_modules/
+yarn.lock
+pnpm-lockfile.lock
+
+# Angular
+dist/
+.angular/
+coverage/
+*.bak
+*.bak[0-9]*
+*.local.log
+
+# Environment variables
+.env
+
+# Production build
+out-tsc/
+
+# IDE
+.vscode/
+.idea/
+.github/modernize/
+*.code-workspace
+.agents/
+
+# Local hosting metadata
+.netlify/
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db
+docs/

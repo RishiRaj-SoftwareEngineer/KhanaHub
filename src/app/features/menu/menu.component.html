@@ -1,0 +1,41 @@
+<div class="layout-width page menu-page">
+  <div class="page-heading">
+    <h1>Our menu</h1>
+    <p>Browse Nepali dishes by category or search for a favorite.</p>
+  </div>
+
+  <div class="menu-controls">
+    <kh-search-bar [value]="searchQuery" (search)="onSearch($event)" (submitQuery)="onSearch($event)"></kh-search-bar>
+    <div class="menu-filters">
+      <div class="category-filter" role="group" aria-label="Food categories">
+        <button type="button" [attr.aria-pressed]="!currentCategory" (click)="selectCategory('')">All</button>
+        <button *ngFor="let category of categories"
+          type="button"
+          [attr.aria-pressed]="currentCategory === category.slug"
+          (click)="selectCategory(category.slug)">
+          {{ category.name }}
+        </button>
+      </div>
+      <label class="checkbox-filter">
+        <input type="checkbox" [(ngModel)]="vegetarianOnly" (change)="reloadFoods()">
+        Vegetarian only
+      </label>
+    </div>
+  </div>
+
+  <section aria-labelledby="menu-results">
+    <h2 id="menu-results" class="visually-hidden">Menu results</h2>
+    <p class="result-count" role="status">{{ filteredFoods.length }} {{ filteredFoods.length === 1 ? 'dish' : 'dishes' }}</p>
+    <div *ngIf="filteredFoods.length; else noResults" class="food-grid">
+      <kh-food-card *ngFor="let food of filteredFoods; trackBy: trackFood" [food]="food"></kh-food-card>
+    </div>
+    <ng-template #noResults>
+      <div class="empty-state">
+        <i class="pi pi-search empty-icon" aria-hidden="true"></i>
+        <h3>No dishes match</h3>
+        <p>Try another search or change your filters.</p>
+        <button type="button" class="secondary-button" (click)="resetFilters()">Clear filters</button>
+      </div>
+    </ng-template>
+  </section>
+</div>

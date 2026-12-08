@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "name": "Momo",
+    "slug": "momo",
+    "description": "Nepali dumplings",
+    "image": "assets/images/food/buff-momo.webp",
+    "displayOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "2",
+    "name": "Thukpa",
+    "slug": "thukpa",
+    "description": "Hearty noodle soups",
+    "image": "assets/images/food/chicken-thukpa.webp",
+    "displayOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "3",
+    "name": "Meal sets",
+    "slug": "set",
+    "description": "Rice, dal and sides",
+    "image": "assets/images/food/dal-bhat.webp",
+    "displayOrder": 3,
+    "isActive": true
+  }
+]

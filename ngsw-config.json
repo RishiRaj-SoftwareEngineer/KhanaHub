@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/**/*__*",
+    "!/**/api/**"
+  ],
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.ico",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js",
+          "/*.woff2",
+          "/*.woff",
+          "/*.ttf",
+          "/assets/icons/*.png",
+          "/assets/IMAGE-ATTRIBUTIONS.md",
+          "/assets/licenses/OFL-Inter.txt",
+          "/assets/images/food/hero-momo.webp",
+          "/assets/images/food/hero-momo-small.webp",
+          "/assets/images/food/khanahub-fallback.webp"
+        ]
+      }
+    },
+    {
+      "name": "food-images",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/assets/images/food/*.webp"
+        ]
+      }
+    }
+  ],
+  "dataGroups": []
+}

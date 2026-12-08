@@ -1,0 +1,42 @@
+<div class="layout-width home-page">
+  <section class="hero" aria-labelledby="home-heading">
+    <div class="hero-copy">
+      <p class="eyebrow">Nepali kitchen</p>
+      <h1 id="home-heading">Taste Nepal,<br><span>Order Happiness.</span></h1>
+      <p class="hero-description">From steamed momo to comforting thukpa, find your Nepali favorites for delivery or pickup.</p>
+      <a class="primary-button" routerLink="/menu">
+        Explore the menu <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </a>
+      <kh-search-bar fieldId="home-search" (submitQuery)="findDishes($event)"></kh-search-bar>
+    </div>
+    <a *ngIf="heroDish" class="hero-photo" [routerLink]="['/food', heroDish.id]" [attr.aria-label]="'View ' + heroDish.name">
+      <kh-food-image
+        src="assets/images/food/hero-momo.webp"
+        srcset="assets/images/food/hero-momo-small.webp 480w, assets/images/food/hero-momo.webp 1000w"
+        sizes="(max-width: 767px) 92vw, 560px"
+        alt="Steamed Nepali momo with sesame and chili dipping sauces"
+        [priority]="true">
+      </kh-food-image>
+      <span class="hero-photo-link">{{ heroDish.name }} <i class="pi pi-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  </section>
+
+  <section class="home-section" aria-labelledby="categories-heading">
+    <div class="section-heading">
+      <h2 id="categories-heading">Browse categories</h2>
+    </div>
+    <div class="category-grid">
+      <kh-category-card *ngFor="let category of categories" [category]="category"></kh-category-card>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="featured-heading">
+    <div class="section-heading">
+      <h2 id="featured-heading">Featured dishes</h2>
+      <a class="action-link" routerLink="/menu">Full menu <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="food-grid">
+      <kh-food-card *ngFor="let food of featuredFoods" [food]="food"></kh-food-card>
+    </div>
+  </section>
+</div>

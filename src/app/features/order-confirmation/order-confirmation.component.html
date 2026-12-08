@@ -1,0 +1,66 @@
+<div class="layout-width page confirmation-page">
+  <article *ngIf="order$ | async as order; else missingOrder" class="confirmation-card" aria-labelledby="confirmation-title">
+    <div class="confirmation-heading">
+      <i class="pi pi-check-circle" aria-hidden="true"></i>
+      <h1 id="confirmation-title">Demo order saved</h1>
+      <p>Your order is saved in this browser. It hasn’t been sent to a restaurant.</p>
+      <div class="order-reference">
+        <span>Order reference</span>
+        <strong>{{ order.orderNumber }}</strong>
+      </div>
+    </div>
+
+    <div class="confirmation-details">
+      <section>
+        <h2>Order details</h2>
+        <dl class="confirmation-fields">
+          <div>
+            <dt>Customer</dt>
+            <dd>{{ order.customer.fullName }}</dd>
+            <dd>{{ order.customer.phone }}</dd>
+            <dd *ngIf="order.customer.email">{{ order.customer.email }}</dd>
+          </div>
+          <div>
+            <dt>Fulfillment</dt>
+            <dd>{{ order.fulfillmentType === 'delivery' ? 'Delivery' : 'Pickup' }}</dd>
+          </div>
+          <div *ngIf="order.fulfillmentType === 'delivery' && order.address as address">
+            <dt>Delivery address</dt>
+            <dd>{{ address.street }}, {{ address.area }}</dd>
+            <dd>{{ address.city }}, {{ address.district }}, {{ address.province }}</dd>
+            <dd *ngIf="address.landmark">{{ address.landmark }}</dd>
+            <dd *ngIf="address.deliveryInstructions">{{ address.deliveryInstructions }}</dd>
+          </div>
+          <div>
+            <dt>Payment method</dt>
+            <dd>{{ order.paymentMethod === 'cash' ? 'Cash on delivery' : 'Pay at pickup' }} (simulated)</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Order summary</h2>
+        <ul class="order-lines">
+          <li *ngFor="let item of order.items">
+            <div>{{ item.foodName }} <span>{{ item.quantity }} × {{ item.unitPrice | nprPrice }}</span></div>
+            <strong>{{ item.lineTotal | nprPrice }}</strong>
+          </li>
+        </ul>
+        <kh-order-totals [totals]="order"></kh-order-totals>
+      </section>
+    </div>
+    <div class="confirmation-actions">
+      <p>You can return to the menu to start another order.</p>
+      <a routerLink="/" class="primary-button">Back to home <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </article>
+
+  <ng-template #missingOrder>
+    <section class="empty-state">
+      <i class="pi pi-file empty-icon" aria-hidden="true"></i>
+      <h1>Order not found</h1>
+      <p>Order confirmations are available in the browser used to place the order.</p>
+      <a routerLink="/" class="primary-button">Back to home</a>
+    </section>
+  </ng-template>
+</div>
