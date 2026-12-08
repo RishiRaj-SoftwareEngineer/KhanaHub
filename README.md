@@ -13,22 +13,22 @@ Here is a preview of the main KhanaHub ordering journey.
 ### 1. Home Page
 Discover Nepali food, explore popular categories, and browse featured dishes.
 
-(screenshot/home-page.png)
+![KhanaHub Home Page](screenshot/Home%20Page.png)
 
 ### 2. Your Cart
 Review selected dishes, update quantities, remove items, and view the order summary.
 
-![KhanaHub Your Cart](screenshot/your-cart.png)
+![KhanaHub Your Cart](screenshot/Your%20Cart.png)
 
 ### 3. Checkout
 Enter customer details, provide delivery information, and choose Delivery or Pickup.
 
-![KhanaHub Checkout](screenshot/checkout.png)
+![KhanaHub Checkout](screenshot/Checkout.png)
 
 ### 4. Order Placed
 View the order confirmation and generated order reference after placing a demo order.
 
-![KhanaHub Order Placed](screenshot/order-placed.png)
+![KhanaHub Order Placed](screenshot/Order%20Placed.png)
 
 ## ✨ Features
 
