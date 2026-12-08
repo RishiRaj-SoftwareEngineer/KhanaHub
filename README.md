@@ -29,7 +29,6 @@ Enter customer details, provide delivery information, and choose Delivery or Pic
 View the order confirmation and generated order reference after placing a demo order.
 
 ![KhanaHub Order Placed](screenshot/Order%20Placed.png)
-
 ## ✨ Features
 
 - Mobile-first, responsive restaurant ordering experience
